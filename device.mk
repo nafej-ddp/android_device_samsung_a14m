@@ -6,3 +6,4 @@
 #
 
 LOCAL_PATH := device/samsung/a14m
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,recovery/root)
