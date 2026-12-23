@@ -9,13 +9,16 @@ jobs:
     steps:
       - name: Free up disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /etc/apt/sources.list.d/* /usr/share/swift /usr/local/lib/android || true
+          sudo rm -rf /usr/share/dotnet /usr/share/swift /usr/local/lib/android || true
           df -h
 
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y git-core repo ccache schedtool lzop imagemagick liblz4-tool python3-pip zip unzip
+          sudo apt-get install -y git-core curl python3-pip zip unzip
+          sudo curl -s https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo chmod a+rx /usr/local/bin/repo
+          repo --version
 
       - name: Setup git identity
         run: |
