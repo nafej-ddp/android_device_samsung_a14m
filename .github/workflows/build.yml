@@ -15,7 +15,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y git-core curl python3-pip zip unzip
+          sudo apt-get install -y git-core curl python3-pip zip unzip rsync
           sudo curl -s https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
           sudo chmod a+rx /usr/local/bin/repo
           repo --version
@@ -41,6 +41,7 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch omni_a14m-eng
+          mkdir -p out/target/product/a14m/root
           mka recoveryimage
 
       - name: Upload recovery.img
